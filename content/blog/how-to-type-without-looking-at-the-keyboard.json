@@ -1,0 +1,45 @@
+{
+  "articleId": "WVyKZdreMhueKd2vOdqk",
+  "version": 1,
+  "hash": "7920f2d4b519e8b189bc09bf3ab5c268494eacbe6cbea768ff458be3c1dee40a",
+  "generated": true,
+  "slug": "how-to-type-without-looking-at-the-keyboard",
+  "title": "How to Type Without Looking at the Keyboard: A Step-by-Step Guide",
+  "seoTitle": "How to Type Without Looking at the Keyboard",
+  "desc": "Learn how to type without looking at the keyboard using touch typing basics, home row positioning, and daily practice drills.",
+  "date": "2026-12-07",
+  "updated": "2026-12-07",
+  "category": "Touch typing basics",
+  "primaryKeyword": "how to type without looking at the keyboard",
+  "secondaryKeywords": [
+    "touch typing",
+    "home row keys",
+    "learn touch typing",
+    "typing without looking"
+  ],
+  "lead": "Discover how to type without looking at the keyboard by mastering finger placement, home row keys, and muscle memory through structured practice.",
+  "body": "<h2>Start with the Home Row Keys</h2>\n<p>The foundation of typing without looking begins with your fingers resting on the home row. For your left hand, place your fingers on the A, S, D, and F keys. For your right hand, place your fingers on the J, K, L, and semicolon keys. Your thumbs should rest lightly on the spacebar. Most standard keyboards feature small raised bumps on the F and J keys so you can easily find your starting position by touch alone without glancing down. Learn more about this setup in our guide on <a href=\"home-row-keys.html\">home row keys</a>.</p>\n<h2>Assign Specific Keys to Each Finger</h2>\n<p>Every key on the keyboard belongs to a specific finger. Reaching across the board with your index finger will slow you down and force you to look at your hands. Stick to the designated zones for each finger so that your brain builds reliable spatial awareness. If you want a structured approach, you can follow <a href=\"../lessons.html\" data-cta=\"1\">free typing lessons</a> that guide you through introducing new keys unit by unit, showing you precisely which finger to use with a colour-coded on-screen layout.</p>\n<h2>Cover Your Hands or Resist the Urge to Glance</h2>\n<p>The hardest part of breaking the visual habit is resisting the temptation to look down when you make a mistake. Try placing a light cloth or paper over your hands if you find yourself constantly checking your fingers. Accept that your error rate will temporarily rise when you stop looking. Making mistakes is a normal part of building the muscle memory required for permanent touch typing.</p>\n<h2>Practice Daily with Target Drills</h2>\n<p>Consistency matters far more than long, exhausting practice sessions. Dedicate ten to fifteen minutes every day to focused keyboard training rather than a single long session once a week. When you make frequent errors on specific letters, target them directly using specialized practice modes like a <a href=\"../practice.html\" data-cta=\"1\">Weak keys mode</a> that generates custom exercises built entirely around the letters you miss most.</p>\n<h2>Track Your Progress and Speed</h2>\n<p>Monitoring your improvements helps keep you motivated as you transition away from hunt-and-peck typing. Keep an eye on your words per minute and error trends using a <a href=\"../progress.html\" data-cta=\"1\">progress page</a> that logs your stats automatically in your browser. As your accuracy climbs past ninety percent, you will naturally find that your speed increases without needing to force your fingers to move faster.</p>",
+  "words": 395,
+  "faq": [
+    [
+      "How long does it take to learn to type without looking?",
+      "Most people notice a significant reduction in how often they look at their hands within two to three weeks of consistent daily practice. True touch typing mastery typically takes four to six weeks."
+    ],
+    [
+      "Should I memorize the keyboard layout first?",
+      "No. Trying to memorize the QWERTY layout by heart is difficult and unnecessary. Your fingers learn the layout much faster through repetitive muscle memory drills."
+    ],
+    [
+      "What should I do when I keep making mistakes?",
+      "Slow down your typing speed intentionally until you can type a sequence with zero errors. Accuracy builds the neural pathways first; speed follows naturally afterward."
+    ]
+  ],
+  "cta": {
+    "href": "lesson.html?n=1",
+    "title": "Start Learning Today",
+    "text": "Ready to stop looking at your keyboard? Begin your first touch typing lesson right now.",
+    "btn": "Start Lesson 1"
+  },
+  "sources": [],
+  "image": null
+}
