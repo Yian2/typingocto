@@ -388,3 +388,23 @@ fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitem
 fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: 'TypingOcto', short_name: 'TypingOcto', start_url: '/', display: 'standalone', background_color: '#15111e', theme_color: '#15111e', icons: [{ src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 fs.writeFileSync(path.join(OUT, 'assets/icon.svg'), octo({ hat: 'hat-phones' }).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace(/ class="[^"]*"/, ''));
 console.log('Built', pages.length, 'indexable pages + lesson, progress, 404;', inky, 'Inky images');
+
+// AI-written articles sometimes link to pages that don't exist: unwrap those links (keep the text)
+// instead of publishing a 404 or blocking the whole deploy.
+{
+  let fixed = 0;
+  const dir = path.join(OUT, 'blog');
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.html'))) {
+    const file = path.join(dir, f);
+    const html = fs.readFileSync(file, 'utf8');
+    const out = html.replace(/(<article class="article">)([\s\S]*?)(<\/article>)/, (_, a, body, z) => a + body.replace(/<a\s+[^>]*href="([^"#?]+)(?:[?#][^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, h, text) => {
+      if (/^(https?:|mailto:|\/\/)/.test(h)) return m;
+      let t = h.startsWith('/') ? path.join(OUT, h) : path.join(dir, h);
+      if (h.endsWith('/') || (fs.existsSync(t) && fs.statSync(t).isDirectory())) t = path.join(t, 'index.html');
+      if (fs.existsSync(t)) return m;
+      fixed++; return text;
+    }) + z);
+    if (out !== html) fs.writeFileSync(file, out);
+  }
+  if (fixed) console.log(`Unwrapped ${fixed} broken internal link(s) in blog articles`);
+}
