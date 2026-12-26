@@ -87,7 +87,7 @@ const NAV = [['lessons.html', 'Lessons', 'lessons'], ['typing-test.html', 'Typin
 const header = (active, R) => `<header id="hdr" class="hdr" data-active="${active}"><a class="brand" href="${R || './'}" aria-label="TypingOcto home">${octo({ hat: 'hat-phones' })}<span class="txt">Typing<b>Octo</b></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t, k]) => `<a href="${R}${h}"${k === active ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <a class="pet-chip" href="${R}inky.html">Inky</a></header>`;
-const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
+const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-30-seconds.html">30 second typing test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-3-minutes.html">3 minute typing test</a><a href="${R}typing-test-5-minutes.html">5 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
 <p>© ${new Date().getFullYear()} TypingOcto · Free typing lessons, no sign-up. Progress is saved in your browser.</p></footer>`;
 const scripts = R => ['core', 'lessons', 'trainer', 'pages'].map(s => `<script src="${R}assets/${s}.js"></script>`).join('\n');
 
@@ -114,9 +114,9 @@ const ad = (size, extra) => `<div class="ad-wrap"${extra ? ` style="${extra}"` :
 
 /* ---------------- HOME ---------------- */
 page('index.html', {
-  title: 'TypingOcto — Free Typing Lessons, Typing Test &amp; Practice',
-  ogTitle: 'TypingOcto — Learn to type fast with a pet octopus',
-  desc: 'Learn to type fast for free with 100 typing lessons, a WPM typing speed test and Inky, the octopus you feed as you practise. No sign-up needed.',
+  title: 'TypingOcto: Free Typing Test (WPM) &amp; 100 Typing Lessons',
+  ogTitle: 'TypingOcto — Free typing test and lessons with a pet octopus',
+  desc: 'Free typing test and 100 touch typing lessons. Check your WPM in 30 seconds, 1, 3 or 5 minutes, then practise with Inky the octopus. No sign-up.',
   active: '', pri: 1.0,
   jsonld: [
     { '@type': 'WebSite', name: 'TypingOcto', url: SITE + '/', description: 'Free typing lessons, typing speed test and practice.' },
@@ -145,10 +145,12 @@ page('index.html', {
       <div class="sec-h" style="margin-top:26px"><h2>Choose your training</h2></div>
       <div class="modes">
         <a class="mode" href="lessons.html"><span class="ic">📚</span><strong>Typing Lessons</strong><small>10 units, 100 lessons: home row to 60 WPM.</small></a>
-        <a class="mode" href="typing-test.html"><span class="ic">⚡</span><strong>Speed Test</strong><small>15s, 30s, 1 or 2 minutes. Get your WPM.</small></a>
+        <a class="mode" href="typing-test.html"><span class="ic">⚡</span><strong>Speed Test</strong><small>30 seconds to 5 minutes. Get your WPM.</small></a>
         <a class="mode" href="practice.html"><span class="ic">🎯</span><strong>Practice</strong><small>Words, numbers, sentences or your weak keys.</small></a>
         <a class="mode" href="inky.html"><span class="ic">🐙</span><strong>Inky's Den</strong><small>Spend coins on food, hats and new colors.</small></a>
       </div>
+      <div class="sec-h" style="margin-top:26px"><h2>Typing tests</h2><a href="typing-test.html">Custom test →</a></div>
+      <p class="muted" style="margin:0;font-size:15px"><a href="typing-test-30-seconds.html">30 second typing test</a> · <a href="typing-test-1-minute.html">1 minute typing test</a> · <a href="typing-test-3-minutes.html">3 minute typing test</a> · <a href="typing-test-5-minutes.html">5 minute typing test</a> · <a href="typing-test-for-kids.html">Typing test for kids</a></p>
       <div class="sec-h" style="margin-top:26px"><h2>From the blog</h2><a href="blog/">All articles →</a></div>
       <div class="posts">${ARTICLES.slice(-3).reverse().map(a => postCard(a, '')).join('')}</div>
       ${ad('728x90', 'margin-top:24px')}
@@ -164,7 +166,7 @@ page('index.html', {
   <h2>Free online typing lessons for beginners and pros</h2>
   <p>TypingOcto teaches touch typing step by step: start with the home row (A S D F J K L ;), then the top and bottom rows, capital letters, numbers and punctuation. Each of the 100 <a href="lessons.html">typing lessons</a> shows a colour-coded keyboard so you always know which finger to use.</p>
   <h3>How fast should I type?</h3>
-  <p>The average person types around 40 words per minute (WPM). With 10–15 minutes of daily practice most people reach 50–60 WPM. Take our free <a href="typing-test.html">typing speed test</a> to measure your WPM and accuracy, or read <a href="blog/good-typing-speed.html">what a good typing speed is</a>.</p>
+  <p>The average person types around 40 words per minute (WPM). With 10–15 minutes of daily practice most people reach 50–60 WPM. Take our free <a href="typing-test.html">typing speed test</a> to measure your WPM and accuracy: a quick <a href="typing-test-30-seconds.html">30 second test</a>, the classic <a href="typing-test-1-minute.html">1 minute test</a> or a longer <a href="typing-test-3-minutes.html">3 minute test</a>. Kids can try the <a href="typing-test-for-kids.html">typing test for kids</a>. You can also read <a href="blog/good-typing-speed.html">what a good typing speed is</a>.</p>
   <h3>Why an octopus?</h3>
   <p>Inky has eight arms, and you have ten fingers. Every lesson or typing test earns coins you can spend on food, hats and colors for Inky. If you don't practise for a few days, Inky gets hungry, a friendly reminder to keep your streak going.</p>
   <h3>Do I need an account?</h3>
@@ -194,13 +196,13 @@ page('lessons.html', {
   <div class="lessons-top"><div><div class="eyebrow">Touch typing course</div><h1>100 free typing lessons</h1><p>From the home row to 60 WPM. Earn stars and coins for Inky in every lesson.</p></div><div class="overall" id="overall"></div></div>
   <div id="units">${unitsHTML}</div>
 </main>
-<section class="seo"><div class="wrap"><h2>How the typing course works</h2><p>The course has 10 units of 10 lessons. Each lesson introduces a few new keys and shows the finger that presses them on a colour-coded keyboard. Reach 85% accuracy to pass and 96% plus the target speed for three stars. New to touch typing? Read our <a href="blog/touch-typing-for-beginners.html">beginner's guide</a> and the <a href="blog/home-row-keys.html">home row explained</a>.</p></div></section>`, `Pages.lessons();`);
+<section class="seo"><div class="wrap"><h2>How the typing course works</h2><p>The course has 10 units of 10 lessons. Each lesson introduces a few new keys and shows the finger that presses them on a colour-coded keyboard. Reach 85% accuracy to pass and 96% plus the target speed for three stars. New to touch typing? Read our <a href="blog/touch-typing-for-beginners.html">beginner's guide</a> and the <a href="blog/home-row-keys.html">home row explained</a>. Check your progress with a <a href="typing-test-30-seconds.html">30 second typing test</a>, a <a href="typing-test-3-minutes.html">3 minute typing test</a> or the <a href="typing-test-for-kids.html">typing test for kids</a>.</p></div></section>`, `Pages.lessons();`);
 
 /* ---------------- TRAINERS ---------------- */
 const seo = inner => `<section class="seo"><div class="wrap">${inner}</div></section>`;
 page('typing-test.html', {
-  title: 'Typing Test — Check Your WPM in 1 Minute | TypingOcto',
-  desc: 'Free typing speed test. Measure your words per minute (WPM) and accuracy in 15 seconds, 30 seconds, 1 or 2 minutes, then share your score.',
+  title: 'Free Typing Speed Test — Check Your WPM Online | TypingOcto',
+  desc: 'Take the free Octo typing test: measure your words per minute (WPM) and accuracy in 15 s, 30 s, 1 or 2 minutes. No sign-up, share your score.',
   active: 'test', pri: 0.9,
   jsonld: [{ '@type': 'WebApplication', name: 'TypingOcto Typing Speed Test', url: SITE + '/typing-test.html', applicationCategory: 'EducationalApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } }]
 }, `<main id="trainer"><noscript><p class="wrap">Please enable JavaScript to take the typing test.</p></noscript></main>
