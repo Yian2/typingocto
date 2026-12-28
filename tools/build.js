@@ -87,7 +87,7 @@ const NAV = [['lessons.html', 'Lessons', 'lessons'], ['typing-test.html', 'Typin
 const header = (active, R) => `<header id="hdr" class="hdr" data-active="${active}"><a class="brand" href="${R || './'}" aria-label="TypingOcto home">${octo({ hat: 'hat-phones' })}<span class="txt">Typing<b>Octo</b></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t, k]) => `<a href="${R}${h}"${k === active ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 <a class="pet-chip" href="${R}inky.html">Inky</a></header>`;
-const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-30-seconds.html">30 second typing test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-3-minutes.html">3 minute typing test</a><a href="${R}typing-test-5-minutes.html">5 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
+const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-30-seconds.html">30 second typing test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-3-minutes.html">3 minute typing test</a><a href="${R}typing-test-5-minutes.html">5 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}typing-certificate.html">Free typing certificate</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
 <p>© ${new Date().getFullYear()} TypingOcto · Free typing lessons, no sign-up. Progress is saved in your browser.</p></footer>`;
 const scripts = R => ['core', 'lessons', 'trainer', 'pages', 'cert'].map(s => `<script src="${R}assets/${s}.js"></script>`).join('\n');
 
@@ -118,13 +118,33 @@ page('certificate.html', { title: 'Your Typing Certificate | TypingOcto', desc: 
 <h1>🏅 Your typing certificate</h1>
 <div id="certApp"><p>Loading…</p></div>
 </main>`, 'Cert.page();');
+page('typing-certificate.html', { title: 'Free Typing Certificate (WPM) — Verifiable, for Your CV | TypingOcto', desc: 'Get a free typing speed certificate in 1 minute: take the test, download a PDF with your WPM and accuracy, and add a verifiable ID to your CV or LinkedIn.', pri: 0.8,
+  jsonld: [{ '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: 'Is the TypingOcto typing certificate free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Take a typing test of 1 to 5 minutes with at least 80% accuracy and download your certificate as a PDF or image for free.' } },
+    { '@type': 'Question', name: 'Can employers verify my typing certificate?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every certificate has a unique ID. Employers can enter it at typingocto.com/verify.html to see the original WPM, accuracy, test length and date.' } },
+    { '@type': 'Question', name: 'Is this an official qualification?', acceptedAnswer: { '@type': 'Answer', text: 'No. It is proof of the speed you reached on a timed TypingOcto test, useful for data entry, customer support and remote jobs that ask for a WPM score. It is not an academic or government qualification.' } }] }] },
+`<main class="prose">
+<h1>Free typing certificate 🏅</h1>
+<p>Prove your typing speed on your CV or LinkedIn. Take a timed test, download your certificate as a PDF and share a link that anyone can check.</p>
+<p><a class="btn primary big" href="typing-test-1-minute.html">Start the 1 minute test →</a> <a class="btn big" href="typing-test-5-minutes.html">5 minute test (most trusted)</a></p>
+<h2>How it works</h2>
+<ol><li>Take a <a href="typing-test-1-minute.html">1</a>, <a href="typing-test-3-minutes.html">3</a> or <a href="typing-test-5-minutes.html">5 minute typing test</a>.</li><li>Reach at least 80% accuracy and press <b>Get your free typing certificate</b>.</li><li>Write your name and download the PDF. It shows your WPM, accuracy, test length, date and a unique ID.</li></ol>
+<h2>Who needs a typing certificate?</h2>
+<p>Many data entry, customer support, live chat, transcription and virtual assistant jobs ask candidates for a typing speed, often 40 WPM or more. A certificate with a verification link is a quick way to show it. Read <a href="blog/good-typing-speed.html">what a good typing speed is</a> before you apply.</p>
+<h2>Can it be verified?</h2>
+<p>Yes. Each certificate has an ID like <code>TO-7KQ2M9XA</code>. Employers enter it on the <a href="verify.html">verification page</a> and see the original result. If someone edits the PDF, the numbers won't match.</p>
+<h2>Is it an official qualification?</h2>
+<p>No. It shows the speed you reached on a timed TypingOcto test. It is not an academic or government qualification, but it is a clear, checkable number for your application.</p>
+<h2>Tips to get a better score</h2>
+<p>Warm up with a few <a href="lessons.html">typing lessons</a>, keep your eyes on the screen and aim for accuracy first. Our <a href="blog/how-to-type-faster.html">10 tips to type faster</a> help most people gain 10 WPM in a few weeks.</p>
+</main>`);
 page('verify.html', { title: 'Verify a Typing Certificate | TypingOcto', desc: 'Check that a TypingOcto typing speed certificate is genuine: enter the certificate ID to see the verified WPM, accuracy and date.', pri: 0.3 },
 `<main class="prose">
 <h1>Verify a TypingOcto certificate</h1>
 <p>Employers and schools can check any TypingOcto certificate here. Enter the ID printed at the bottom of the certificate.</p>
 <form id="vForm" class="row-form"><input id="vId" placeholder="e.g. TO-7KQ2M9XA" autocomplete="off" required><button class="btn primary">Verify</button></form>
 <div id="vOut"></div>
-<p class="muted small">Certificates are issued after a typing test of at least 1 minute. A certificate is listed here once its payment is confirmed (usually within an hour).</p>
+<p class="muted small">Certificates are issued for free after a typing test of 1 to 5 minutes with at least 80% accuracy. The record keeps the original result, so an edited PDF won't match.</p><p>Want your own? <a href="typing-certificate.html">Get a free typing certificate</a>.</p>
 </main>`, 'Cert.verify();');
 
 /* ---------------- HOME ---------------- */

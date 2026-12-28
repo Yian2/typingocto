@@ -266,7 +266,7 @@
           <button class="btn" id="mRetry">↻ Try again <kbd>Esc</kbd></button>
           ${next ? `<a class="btn primary" id="mNext" href="${next.href}">${next.t} <kbd>Enter</kbd></a>` : mode === 'lesson' ? '' : `<button class="btn primary" id="mNext">New ${mode === 'test' ? 'test' : 'text'} <kbd>Enter</kbd></button>`}
           ${good && mode !== 'practice' ? `<button class="btn share" id="mShare">📸 Share your score</button>` : ''}
-          ${window.Cert && Cert.eligible({ mode, dur: opts.dur, wpm, acc }) ? `<button class="btn primary cert-btn" id="mCert">🏅 Get your official certificate · ${esc(TO.CONFIG.CERT_PRICE)}</button>` : ''}
+          ${window.Cert && Cert.eligible({ mode, dur: opts.dur, wpm, acc }) ? `<button class="btn primary cert-btn" id="mCert">🏅 Get your free typing certificate</button>` : ''}
           <a class="btn" href="inky.html">🐙 Feed ${esc(S.pet.name)}</a>
         </div>`;
       el('tModal').classList.remove('hidden');
