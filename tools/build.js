@@ -374,7 +374,7 @@ page('about.html', { title: 'About TypingOcto &amp; Contact', desc: 'TypingOcto 
 <h2>What you can do here</h2>
 <ul><li><a href="lessons.html">100 typing lessons</a>, from the home row to speed drills.</li><li>A <a href="typing-test.html">typing speed test</a> to measure your WPM.</li><li><a href="practice.html">Practice modes</a>, including one that trains your weakest keys.</li><li>A <a href="challenge.html">weekly challenge</a> with exclusive prizes.</li><li><a href="inky.html">Inky</a>, the octopus you feed and dress up with the coins you earn.</li></ul>
 <h2>Free and private</h2>
-<p>There are no accounts. Your progress is stored only in your browser. The site is kept free by advertising. See our <a href="privacy.html">privacy policy</a>.</p>
+<p>No account is needed: your progress is stored in your browser. If you want, sign in with Google to keep it safe and continue on any device. The site is kept free by advertising. See our <a href="privacy.html">privacy policy</a>.</p>
 <h2>Contact</h2>
 <p>Ideas, bugs or partnership requests? Email us at <strong>hello@typingocto.com</strong>.</p>
 </main>`);
@@ -387,6 +387,8 @@ page('privacy.html', { title: 'Privacy Policy &amp; Cookies | TypingOcto', desc:
 <p>TypingOcto does not require an account. By default your lessons, stars, statistics and your octopus are stored only in your browser (localStorage) and we never receive them. Clearing your browser data deletes them.</p>
 <h2>Optional Google sign-in</h2>
 <p>If you choose to sign in with Google, we use Google Firebase to store a copy of the same progress data (lessons, statistics, coins and your octopus) linked to your account, so you can continue on another device. We receive your Google account name and email address only to identify your account; we do not use them for marketing. You can sign out at any time, and you can ask us to delete your synced progress by emailing <strong>hello@typingocto.com</strong>. Children should ask a parent or guardian before signing in.</p>
+<h2>Typing certificates</h2>
+<p>When you download a free typing certificate, we store the name you write on it, your WPM, accuracy, test length and date under the certificate ID, so that anyone with the ID can verify it on our verification page. Do not put information on it that you don't want to be public. To delete a certificate, email <strong>hello@typingocto.com</strong> with its ID.</p>
 <h2>Advertising</h2>
 <p>We show ads to keep TypingOcto free. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this site and/or other sites on the Internet. You can opt out of personalised advertising in <a href="https://adssettings.google.com" rel="nofollow noopener">Google Ads Settings</a>.</p>
 <h2>Analytics</h2>
