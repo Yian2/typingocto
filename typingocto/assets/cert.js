@@ -1,7 +1,7 @@
-/* TypingOcto paid certificate.
-   Flow: test result -> Cert.start() -> Stripe Payment Link (client_reference_id = ID_wpm_acc_dur)
-   -> certificate.html (draw + download PDF). The SEO engine reads paid Stripe sessions and publishes
-   certificates.json, which verify.html checks, so only paid certificates show as genuine. */
+/* TypingOcto free typing certificate.
+   Flow: test result (>= 1 min, >= 80% accuracy) -> Cert.start() -> certificate.html (name + PDF).
+   On first download the record is saved once in Firestore (certs/{id}, create-only), so verify.html
+   can show the original numbers and anyone can spot an edited PDF. */
 (function () {
   'use strict';
   const KEY = 'to-cert';
@@ -15,13 +15,36 @@
     const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = new Uint8Array(8); crypto.getRandomValues(b);
     return 'TO-' + [...b].map(x => A[x % A.length]).join('');
   }
-  const eligible = r => !!(TO.CONFIG.CERT_LINK && r.mode === 'test' && r.dur >= 60 && r.acc >= 80 && r.wpm >= 10);
+  const DURS = [60, 120, 180, 300];
+  const eligible = r => r.mode === 'test' && DURS.includes(+r.dur) && r.acc >= 80 && r.wpm >= 10 && r.wpm <= 220;
+  const FS = 'https://firestore.googleapis.com/v1/projects/typingocto/databases/(default)/documents/certs';
+  const FKEY = 'AIzaSyDRTuJ1D5qdyOQwxw-YYn7wNTnCoKOPhr0';
 
   function start(r) {
-    const c = { id: newId(), wpm: r.wpm, acc: r.acc, dur: r.dur, date: new Date().toISOString().slice(0, 10) };
+    const c = { id: newId(), wpm: +r.wpm, acc: +r.acc, dur: +r.dur, date: new Date().toISOString().slice(0, 10) };
     store(c);
-    TO.track('begin_checkout', { item: 'certificate', wpm: r.wpm });
-    location.href = TO.CONFIG.CERT_LINK + (TO.CONFIG.CERT_LINK.includes('?') ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(`${c.id}_${c.wpm}_${c.acc}_${c.dur}`);
+    TO.track('certificate_start', { wpm: c.wpm, dur: c.dur });
+    location.href = TO.link('certificate.html');
+  }
+
+  async function save(c) {
+    if (c.saved) return true;
+    const fields = { name: { stringValue: c.name }, wpm: { integerValue: String(c.wpm) }, acc: { integerValue: String(c.acc) }, dur: { integerValue: String(c.dur) }, date: { stringValue: c.date } };
+    const doc = 'projects/typingocto/databases/(default)/documents/certs/' + c.id;
+    const body = { writes: [{ update: { name: doc, fields }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }] }] };
+    try {
+      const r = await fetch(`https://firestore.googleapis.com/v1/projects/typingocto/databases/(default)/documents:commit?key=${FKEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) return false;
+      c.saved = true; store(c); return true;
+    } catch (e) { return false; }
+  }
+  async function lookup(id) {
+    try {
+      const r = await fetch(`${FS}/${encodeURIComponent(id)}?key=${FKEY}`);
+      if (!r.ok) return null;
+      const f = (await r.json()).fields || {};
+      return { name: f.name?.stringValue, wpm: +f.wpm?.integerValue, acc: +f.acc?.integerValue, dur: +f.dur?.integerValue, date: f.date?.stringValue };
+    } catch (e) { return null; }
   }
 
   /* ---- drawing ---- */
@@ -81,11 +104,13 @@
   function page() {
     const app = $('#certApp'), c = load();
     if (!c) { app.innerHTML = `<p>We couldn't find a certificate in this browser. Open this page on the same device and browser you used for the test.</p><p>Need help? Email <strong>hello@typingocto.com</strong> with your payment receipt.</p>`; return; }
-    app.innerHTML = `<p>Thanks for your purchase! 🎉 Your result: <b>${c.wpm} WPM</b>, <b>${c.acc}%</b> accuracy (${esc(durTxt(c.dur))} test, ${esc(c.date)}).</p>
+    app.innerHTML = `<p>Congratulations! 🎉 Your result: <b>${c.wpm} WPM</b>, <b>${c.acc}%</b> accuracy (${esc(durTxt(c.dur))} test, ${esc(c.date)}).</p>
       <label>Name on the certificate<input id="cName" maxlength="40" value="${esc(c.name || '')}" placeholder="Your full name"></label>
       <div class="res-actions"><button class="btn primary" id="cPdf">⬇️ Download PDF</button><button class="btn" id="cPng">🖼️ Download image</button></div>
       <div id="cPrev" class="cert-prev"></div>
-      <p class="muted small">Certificate ID <b>${esc(c.id)}</b> · anyone can verify it at <a href="verify.html?id=${esc(c.id)}">${esc(TO.BRAND.domain)}/verify.html</a> (listed within about an hour of payment).</p>`;
+      <p class="muted small" id="cLock">Check the spelling: the name can't be changed after the first download.</p>
+      <p class="muted small">Certificate ID <b>${esc(c.id)}</b> · anyone can verify it at <a href="verify.html?id=${esc(c.id)}">${esc(TO.BRAND.domain)}/verify.html</a>.</p>
+      <p><b>Add it to LinkedIn:</b> Profile → Add section → Licenses &amp; certifications → Name «Typing Speed Certificate (${c.wpm} WPM)», Organization «TypingOcto», Credential ID <b>${esc(c.id)}</b>, URL <code>https://${esc(TO.BRAND.domain)}/verify.html?id=${esc(c.id)}</code>.</p>`;
     const render = async () => {
       const name = ($('#cName').value || '').trim() || 'TypingOcto Student';
       c.name = name; store(c);
@@ -93,8 +118,17 @@
       $('#cPrev').replaceChildren(cv); return cv;
     };
     let t; $('#cName').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 300); });
-    $('#cPdf').onclick = async () => { dl(pdf(await render()), `typingocto-certificate-${c.id}.pdf`); TO.track('certificate_download', { format: 'pdf' }); };
-    $('#cPng').onclick = async () => { (await render()).toBlob(b => dl(b, `typingocto-certificate-${c.id}.png`), 'image/png'); TO.track('certificate_download', { format: 'png' }); };
+    const lock = () => { if (c.saved) { $('#cName').disabled = true; $('#cLock').textContent = 'The name is locked so the certificate stays verifiable. Take a new test for a new certificate.'; } };
+    const go = async fmt => {
+      if (!($('#cName').value || '').trim()) { $('#cName').focus(); TO.toast('Write your name first ✍️'); return; }
+      const cv = await render();
+      if (!c.saved && !(await save(c))) TO.toast('Saved offline: verification will not work for this certificate.');
+      lock();
+      if (fmt === 'pdf') dl(pdf(cv), `typingocto-certificate-${c.id}.pdf`); else cv.toBlob(b => dl(b, `typingocto-certificate-${c.id}.png`), 'image/png');
+      TO.track('certificate_download', { format: fmt, wpm: c.wpm });
+    };
+    $('#cPdf').onclick = () => go('pdf'); $('#cPng').onclick = () => go('png');
+    lock();
     render();
   }
 
@@ -104,12 +138,10 @@
     const check = async id => {
       id = id.trim().toUpperCase(); if (!id) return;
       out.innerHTML = '<p>Checking…</p>';
-      let list = {};
-      try { list = await (await fetch('certificates.json?t=' + Date.now())).json(); } catch (e) {}
-      const c = list[id];
+      const c = /^TO-[A-Z2-9]{8}$/.test(id) ? await lookup(id) : null;
       out.innerHTML = c
         ? `<div class="card"><h2>✅ Genuine certificate</h2><p><b>${esc(c.name)}</b> completed a ${esc(durTxt(c.dur))} typing test on ${esc(c.date)}: <b>${c.wpm} WPM</b> with <b>${c.acc}%</b> accuracy.</p><p class="muted small">ID ${esc(id)}</p></div>`
-        : `<div class="card"><h2>❌ Not found</h2><p>No certificate with ID <b>${esc(id)}</b>. New certificates can take up to an hour to appear.</p></div>`;
+        : `<div class="card"><h2>❌ Not found</h2><p>No certificate with ID <b>${esc(id)}</b>. Check the ID on the certificate.</p></div>`;
     };
     $('#vForm').addEventListener('submit', e => { e.preventDefault(); history.replaceState(null, '', '?id=' + encodeURIComponent(input.value.trim())); check(input.value); });
     const q = new URLSearchParams(location.search).get('id'); if (q) { input.value = q; check(q); }
