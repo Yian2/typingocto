@@ -266,12 +266,14 @@
           <button class="btn" id="mRetry">↻ Try again <kbd>Esc</kbd></button>
           ${next ? `<a class="btn primary" id="mNext" href="${next.href}">${next.t} <kbd>Enter</kbd></a>` : mode === 'lesson' ? '' : `<button class="btn primary" id="mNext">New ${mode === 'test' ? 'test' : 'text'} <kbd>Enter</kbd></button>`}
           ${good && mode !== 'practice' ? `<button class="btn share" id="mShare">📸 Share your score</button>` : ''}
+          ${window.Cert && Cert.eligible({ mode, dur: opts.dur, wpm, acc }) ? `<button class="btn primary cert-btn" id="mCert">🏅 Get your official certificate · ${esc(TO.CONFIG.CERT_PRICE)}</button>` : ''}
           <a class="btn" href="inky.html">🐙 Feed ${esc(S.pet.name)}</a>
         </div>`;
       el('tModal').classList.remove('hidden');
       el('mRetry').onclick = reset;
       const sh = el('mShare');
       if (sh) sh.onclick = () => shareScore({ wpm, acc, mode, label: mode === 'lesson' ? `Lesson ${lesson.id}: ${lesson.title}` : mode === 'challenge' ? 'Weekly typing challenge' : `${durName(opts.dur)} typing test`, stars });
+      const ce = el('mCert'); if (ce) ce.onclick = () => Cert.start({ mode, dur: opts.dur, wpm, acc });
       const n = el('mNext'); if (n && n.tagName === 'BUTTON') n.onclick = reset;
       bubble(good ? `Yay! +${res.coins} coins. Can we buy something? 😋` : 'Don\'t worry, let\'s try once more!');
       pet(good ? 'happy' : 'ok');

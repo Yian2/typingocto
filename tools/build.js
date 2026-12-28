@@ -89,7 +89,7 @@ const header = (active, R) => `<header id="hdr" class="hdr" data-active="${activ
 <a class="pet-chip" href="${R}inky.html">Inky</a></header>`;
 const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-30-seconds.html">30 second typing test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-3-minutes.html">3 minute typing test</a><a href="${R}typing-test-5-minutes.html">5 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
 <p>© ${new Date().getFullYear()} TypingOcto · Free typing lessons, no sign-up. Progress is saved in your browser.</p></footer>`;
-const scripts = R => ['core', 'lessons', 'trainer', 'pages'].map(s => `<script src="${R}assets/${s}.js"></script>`).join('\n');
+const scripts = R => ['core', 'lessons', 'trainer', 'pages', 'cert'].map(s => `<script src="${R}assets/${s}.js"></script>`).join('\n');
 
 const pages = [];
 function page(file, o, body, js) {
@@ -112,11 +112,26 @@ ${scripts(R)}
 }
 const ad = (size, extra) => `<div class="ad-wrap"${extra ? ` style="${extra}"` : ''}><div class="ad" data-size="${size}"></div></div>`;
 
+/* ---------------- CERTIFICATE (paid, optional) ---------------- */
+page('certificate.html', { title: 'Your Typing Certificate | TypingOcto', desc: 'Download your TypingOcto typing speed certificate.', noindex: true },
+`<main class="prose cert-page">
+<h1>🏅 Your typing certificate</h1>
+<div id="certApp"><p>Loading…</p></div>
+</main>`, 'Cert.page();');
+page('verify.html', { title: 'Verify a Typing Certificate | TypingOcto', desc: 'Check that a TypingOcto typing speed certificate is genuine: enter the certificate ID to see the verified WPM, accuracy and date.', pri: 0.3 },
+`<main class="prose">
+<h1>Verify a TypingOcto certificate</h1>
+<p>Employers and schools can check any TypingOcto certificate here. Enter the ID printed at the bottom of the certificate.</p>
+<form id="vForm" class="row-form"><input id="vId" placeholder="e.g. TO-7KQ2M9XA" autocomplete="off" required><button class="btn primary">Verify</button></form>
+<div id="vOut"></div>
+<p class="muted small">Certificates are issued after a typing test of at least 1 minute. A certificate is listed here once its payment is confirmed (usually within an hour).</p>
+</main>`, 'Cert.verify();');
+
 /* ---------------- HOME ---------------- */
 page('index.html', {
-  title: 'TypingOcto: Free Typing Test (WPM) &amp; 100 Typing Lessons',
+  title: 'TypingOcto: Octo Typing Test (WPM) &amp; 100 Free Typing Lessons 🐙',
   ogTitle: 'TypingOcto — Free typing test and lessons with a pet octopus',
-  desc: 'Free typing test and 100 touch typing lessons. Check your WPM in 30 seconds, 1, 3 or 5 minutes, then practise with Inky the octopus. No sign-up.',
+  desc: 'The free octopus typing site: take the Octo typing test (30 s to 5 min), learn with 100 lessons and feed Inky the octopus as you practise. No sign-up.',
   active: '', pri: 1.0,
   jsonld: [
     { '@type': 'WebSite', name: 'TypingOcto', url: SITE + '/', description: 'Free typing lessons, typing speed test and practice.' },
@@ -201,7 +216,7 @@ page('lessons.html', {
 /* ---------------- TRAINERS ---------------- */
 const seo = inner => `<section class="seo"><div class="wrap">${inner}</div></section>`;
 page('typing-test.html', {
-  title: 'Free Typing Speed Test — Check Your WPM Online | TypingOcto',
+  title: 'Octo Typing Test — Free WPM Speed Test Online | TypingOcto',
   desc: 'Take the free Octo typing test: measure your words per minute (WPM) and accuracy in 15 s, 30 s, 1 or 2 minutes. No sign-up, share your score.',
   active: 'test', pri: 0.9,
   jsonld: [{ '@type': 'WebApplication', name: 'TypingOcto Typing Speed Test', url: SITE + '/typing-test.html', applicationCategory: 'EducationalApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } }]

@@ -8,10 +8,11 @@
 
   /* ======== SITE SETTINGS ========
      ADS_ENABLED: set to true once Google AdSense approves the site (until then ad spaces are hidden).
-     GA_ID: your Google Analytics 4 id, e.g. 'G-XXXXXXX' (loads only after the visitor accepts cookies).
+     CERT_LINK: Stripe Payment Link for the paid certificate ('' hides the button).
+    GA_ID: your Google Analytics 4 id, e.g. 'G-XXXXXXX' (loads only after the visitor accepts cookies).
      FIREBASE: public Firebase web config to enable OPTIONAL Google sign-in that syncs progress to Firestore.
                null = guest mode only (progress stays in this browser). */
-  const CONFIG = { ADS_ENABLED: false, ADSENSE_CLIENT: '', GA_ID: 'G-Y6RMEBDRNQ', FIREBASE: null };
+  const CONFIG = { CERT_LINK: '', CERT_PRICE: '€3.99', ADS_ENABLED: false, ADSENSE_CLIENT: '', GA_ID: 'G-Y6RMEBDRNQ', FIREBASE: null };
 
   // Base URL of the site (works from sub-folders like /blog/ and when opened from disk).
   const BASE = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) ? new URL('..', document.currentScript.src).href : '';
