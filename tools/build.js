@@ -79,7 +79,7 @@ function head(o) {
 <link rel="manifest" href="${R}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${R}assets/style.css">
+<link rel="stylesheet" href="${R}assets/style.css?v=${ASSET_V}">
 ${o.extraHead ? o.extraHead + '\n' : ''}${ld}
 </head>`;
 }
@@ -89,7 +89,8 @@ const header = (active, R) => `<header id="hdr" class="hdr" data-active="${activ
 <a class="pet-chip" href="${R}inky.html">Inky</a></header>`;
 const footer = R => `<footer class="ftr"><nav aria-label="Footer"><a href="${R}lessons.html">Typing lessons</a><a href="${R}typing-test.html">Typing speed test</a><a href="${R}typing-test-30-seconds.html">30 second typing test</a><a href="${R}typing-test-1-minute.html">1 minute typing test</a><a href="${R}typing-test-3-minutes.html">3 minute typing test</a><a href="${R}typing-test-5-minutes.html">5 minute typing test</a><a href="${R}typing-test-for-kids.html">Typing test for kids</a><a href="${R}typing-certificate.html">Free typing certificate</a><a href="${R}practice.html">Typing practice</a><a href="${R}challenge.html">Weekly challenge</a><a href="${R}blog/">Typing blog</a><a href="${R}inky.html">Meet Inky</a><a href="${R}about.html">About &amp; contact</a><a href="${R}privacy.html">Privacy &amp; cookies</a></nav>
 <p>© ${new Date().getFullYear()} TypingOcto · Free typing lessons, no sign-up. Progress is saved in your browser.</p></footer>`;
-const scripts = R => ['core', 'lessons', 'trainer', 'pages', 'cert'].map(s => `<script src="${R}assets/${s}.js"></script>`).join('\n');
+const ASSET_V = Date.now().toString(36); // cache-busting: each deploy loads fresh JS/CSS
+const scripts = R => ['core', 'lessons', 'trainer', 'pages', 'cert'].map(s => `<script src="${R}assets/${s}.js?v=${ASSET_V}"></script>`).join('\n');
 
 const pages = [];
 function page(file, o, body, js) {
