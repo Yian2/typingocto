@@ -12,7 +12,7 @@
     GA_ID: your Google Analytics 4 id, e.g. 'G-XXXXXXX' (loads only after the visitor accepts cookies).
      FIREBASE: public Firebase web config to enable OPTIONAL Google sign-in that syncs progress to Firestore.
                null = guest mode only (progress stays in this browser). */
-  const CONFIG = { CERT_LINK: '', CERT_PRICE: '€3.99', ADS_ENABLED: false, ADSENSE_CLIENT: '', GA_ID: 'G-Y6RMEBDRNQ', FIREBASE: null };
+  const CONFIG = { CERT_LINK: '', CERT_PRICE: '€3.99', ADS_ENABLED: false, ADSENSE_CLIENT: '', GA_ID: 'G-Y6RMEBDRNQ', FIREBASE: { apiKey: 'AIzaSyDRTuJ1D5qdyOQwxw-YYn7wNTnCoKOPhr0', authDomain: 'typingocto.firebaseapp.com', projectId: 'typingocto', appId: '1:241769348119:web:4d0e2e58d174131ae87052' } };
 
   // Base URL of the site (works from sub-folders like /blog/ and when opened from disk).
   const BASE = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src) ? new URL('..', document.currentScript.src).href : '';
