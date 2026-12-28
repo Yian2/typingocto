@@ -46,7 +46,7 @@ export async function start(config) {
   const push = () => {
     if (!user || syncing) return;
     clearTimeout(timer);
-    timer = setTimeout(() => F.setDoc(F.doc(db, 'users', user.uid), { progress: JSON.parse(JSON.stringify(TO.S)), updatedAt: F.serverTimestamp(), schema: 1 }).catch(e => console.warn('sync', e)), 2500);
+    timer = setTimeout(() => F.setDoc(F.doc(db, 'users', user.uid), { progress: JSON.parse(JSON.stringify(TO.S)), updatedAt: F.serverTimestamp(), schema: 1 }, { merge: true }).catch(e => console.warn('sync', e)), 2500);
   };
   TO.onSave(push);
   A.onAuthStateChanged(auth, async u => {
@@ -58,9 +58,21 @@ export async function start(config) {
       const merged = mergeProgress(JSON.parse(JSON.stringify(TO.S)), snap.exists() ? snap.data().progress : null);
       TO.replaceState(merged); TO.refreshChip();
       syncing = false;
-      await F.setDoc(F.doc(db, 'users', u.uid), { progress: merged, updatedAt: F.serverTimestamp(), schema: 1 });
+      await F.setDoc(F.doc(db, 'users', u.uid), { progress: merged, updatedAt: F.serverTimestamp(), schema: 1 }, { merge: true });
       if (snap.exists()) TO.toast('Progress synced ☁️');
+      if (!(snap.exists() && snap.data().marketing)) askEmails(u);
     } catch (e) { syncing = false; console.warn('sync', e); }
   });
+  // Email opt-in (GDPR/LSSI): asked once, box NOT ticked by default, answer stored with the date.
+  function askEmails(u) {
+    const box = document.createElement('div'); box.className = 'optin';
+    box.innerHTML = `<label><input type="checkbox" id="optChk"> Email me typing tips, weekly challenges and news from ${TO.BRAND.name}. Unsubscribe anytime. <a href="${TO.link('privacy.html')}">Privacy</a></label><div class="row"><button class="btn primary" id="optSave">Save</button></div>`;
+    document.body.append(box);
+    box.querySelector('#optSave').onclick = async () => {
+      const yes = box.querySelector('#optChk').checked;
+      try { await F.setDoc(F.doc(db, 'users', u.uid), { marketing: { optIn: yes, at: F.serverTimestamp(), email: u.email || '', name: u.displayName || '', source: 'signin-prompt' } }, { merge: true }); } catch (e) { console.warn('optin', e); }
+      box.remove(); if (yes) TO.toast('Thanks! 💌');
+    };
+  }
   render();
 }

@@ -73,6 +73,7 @@ function head(o) {
 <meta name="twitter:description" content="${esc(o.desc)}">
 <meta name="twitter:image" content="${img}">
 <meta name="theme-color" content="#15111e">
+<meta name="google-adsense-account" content="ca-pub-5169457631797339">
 <link rel="icon" type="image/svg+xml" href="${R}assets/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="${R}assets/icon-192.png">
 <link rel="apple-touch-icon" href="${R}assets/icon-180.png">
@@ -387,6 +388,8 @@ page('privacy.html', { title: 'Privacy Policy &amp; Cookies | TypingOcto', desc:
 <p>TypingOcto does not require an account. By default your lessons, stars, statistics and your octopus are stored only in your browser (localStorage) and we never receive them. Clearing your browser data deletes them.</p>
 <h2>Optional Google sign-in</h2>
 <p>If you choose to sign in with Google, we use Google Firebase to store a copy of the same progress data (lessons, statistics, coins and your octopus) linked to your account, so you can continue on another device. We receive your Google account name and email address only to identify your account; we do not use them for marketing. You can sign out at any time, and you can ask us to delete your synced progress by emailing <strong>hello@typingocto.com</strong>. Children should ask a parent or guardian before signing in.</p>
+<h2>Emails</h2>
+<p>We only send emails (typing tips, weekly challenges and news) if you tick the box to receive them after signing in. That box is never ticked for you. Every email has an unsubscribe link, and you can also unsubscribe by emailing <strong>hello@typingocto.com</strong>. Emails are sent through our email provider (Brevo), which receives only your name and email address.</p>
 <h2>Typing certificates</h2>
 <p>When you download a free typing certificate, we store the name you write on it, your WPM, accuracy, test length and date under the certificate ID, so that anyone with the ID can verify it on our verification page. Do not put information on it that you don't want to be public. To delete a certificate, email <strong>hello@typingocto.com</strong> with its ID.</p>
 <h2>Advertising</h2>
